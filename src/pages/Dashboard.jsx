@@ -403,7 +403,9 @@ export default function Dashboard() {
                     <span className="font-semibold text-primary-800">Face enrolment</span>
                     <span className="font-semibold text-primary-700">{dashboardStats.faceRegisteredRate}%</span>
                   </div>
-                  <Progress value={dashboardStats.faceRegisteredRate} className="mt-2" size="xs" />
+                  <div className="mt-2">
+                    <Progress value={dashboardStats.faceRegisteredRate} size="xs" />
+                  </div>
                   <p className="mt-2 text-[10.5px] leading-relaxed text-primary-700/70">
                     {dashboardStats.totalStudents - dashboardStats.faceRegistered} students still need face registration.
                   </p>

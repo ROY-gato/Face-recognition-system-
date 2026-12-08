@@ -160,7 +160,9 @@ export default function RecognitionResult({ state, course, session, onConfirm, o
             <div className="rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2.5">
               <p className="text-[9.5px] font-medium uppercase tracking-wider text-slate-400">Match confidence</p>
               <p className="mt-1 text-[14px] font-bold text-ink">{state.confidence}%</p>
-              <Progress value={state.confidence} tone="success" size="xs" className="mt-1.5" />
+              <div className="mt-1.5">
+                <Progress value={state.confidence} tone="success" size="xs" />
+              </div>
             </div>
             <div className="rounded-lg border border-slate-200 bg-slate-50/60 px-3 py-2.5">
               <p className="text-[9.5px] font-medium uppercase tracking-wider text-slate-400">Academic year</p>

@@ -163,7 +163,11 @@ export default function Reports() {
           tone="primary"
           delta={1.8}
           deltaLabel="vs last month"
-          footer={<Progress value={overallRate} size="xs" className="mt-3.5" />}
+          footer={
+            <div className="mt-3.5">
+              <Progress value={overallRate} size="xs" />
+            </div>
+          }
         />
         <StatCard
           label="Sessions held"
@@ -304,7 +308,9 @@ export default function Reports() {
                             {course.rate}%
                           </Badge>
                         </div>
-                        <Progress value={course.rate} tone={rateTone(course.rate)} size="xs" className="ml-7" />
+                        <div className="ml-7">
+                          <Progress value={course.rate} tone={rateTone(course.rate)} size="xs" />
+                        </div>
                       </div>
                     )
                   })}
@@ -374,7 +380,9 @@ export default function Reports() {
                         </td>
                         <td className="td">
                           <div className="flex items-center gap-2">
-                            <Progress value={student.rate} tone={rateTone(student.rate)} size="xs" className="w-20" />
+                            <div className="w-20">
+                              <Progress value={student.rate} tone={rateTone(student.rate)} size="xs" />
+                            </div>
                             <span className="text-[11.5px] font-semibold text-slate-700">{student.rate}%</span>
                           </div>
                         </td>

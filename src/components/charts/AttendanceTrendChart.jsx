@@ -13,7 +13,7 @@ export default function AttendanceTrendChart({ data, height = 280 }) {
   return (
     <div style={{ width: '100%', height }}>
       <ResponsiveContainer>
-        <AreaChart data={data} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>
+        <AreaChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <defs>
             <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#2563EB" stopOpacity={0.18} />
@@ -35,7 +35,7 @@ export default function AttendanceTrendChart({ data, height = 280 }) {
             axisLine={false}
             tickLine={false}
             tickFormatter={(value) => `${value}%`}
-            width={54}
+            width={46}
           />
           <Tooltip
             content={<ChartTooltip />}

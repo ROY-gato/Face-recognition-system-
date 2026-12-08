@@ -5,7 +5,7 @@ export default function MajorAttendanceChart({ data, height = 260 }) {
   return (
     <div style={{ width: '100%', height }}>
       <ResponsiveContainer>
-        <BarChart data={data} margin={{ top: 8, right: 8, left: -22, bottom: 0 }}>
+        <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
           <CartesianGrid vertical={false} strokeDasharray="4 4" />
           <XAxis
             dataKey="short"
@@ -20,7 +20,7 @@ export default function MajorAttendanceChart({ data, height = 260 }) {
             axisLine={false}
             tickLine={false}
             tickFormatter={(value) => `${value}%`}
-            width={52}
+            width={46}
           />
           <Tooltip
             content={<ChartTooltip />}

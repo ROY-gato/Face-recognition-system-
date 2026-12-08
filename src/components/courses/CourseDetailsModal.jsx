@@ -72,7 +72,9 @@ export default function CourseDetailsModal({ open, onClose, course, onEdit }) {
             {course.enrolled}
             <span className="text-[11px] font-medium text-muted"> / {course.capacity}</span>
           </p>
-          <Progress value={percent(course.enrolled, course.capacity)} size="xs" className="mt-2" />
+          <div className="mt-2">
+            <Progress value={percent(course.enrolled, course.capacity)} size="xs" />
+          </div>
         </div>
         <div className="rounded-xl border border-slate-200 bg-slate-50/50 p-3">
           <p className="text-[10.5px] font-medium uppercase tracking-wider text-slate-400">Attendance</p>

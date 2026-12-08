@@ -41,7 +41,7 @@ import CameraPreview from '../components/camera/CameraPreview'
 import RecognitionResult from '../components/attendance/RecognitionResult'
 import ManualAttendanceModal from '../components/attendance/ManualAttendanceModal'
 
-const sortSessions = (a, b) => `${a.date}${a.start}`.localeCompare(`${b.date}${b.start}`)
+const sortSessions = (a, b) => `${b.date}${b.start}`.localeCompare(`${a.date}${a.start}`)
 
 const statusMeta = {
   idle: { label: 'Ready to scan', variant: 'neutral', icon: ScanFace },
@@ -84,8 +84,11 @@ export default function Attendance() {
 
   const paramSession = sessions.find((session) => session.id === params.get('session'))
   const paramCourseCode = paramSession?.courseCode || params.get('course')
+  const liveCourse = courses.find((course) =>
+    sessions.some((session) => session.courseCode === course.code && session.status === 'live'),
+  )
   const initialCourse =
-    courses.find((course) => course.code === paramCourseCode) || courses[0] || null
+    courses.find((course) => course.code === paramCourseCode) || liveCourse || courses[0] || null
   const initialCourseSessions = sessions
     .filter((session) => session.courseCode === initialCourse?.code)
     .sort(sortSessions)
